@@ -1,0 +1,183 @@
+/* ============================================================
+   House of Hope — Design System
+   Warm, hopeful, dignified. Built for a youth homelessness nonprofit.
+   ============================================================ */
+
+/* ---- Fonts (Google Fonts — substitutes flagged; see README) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Brand palette ----------
+     Rooted in "open door" metaphor: warm terracotta door + deep teal home,
+     on cream + soft paper. Avoids charity-site clichés (navy/red/yellow). */
+
+  --hoh-terracotta:   #C85A3C;   /* primary — the open door */
+  --hoh-terracotta-d: #A0442C;
+  --hoh-terracotta-l: #E58060;
+
+  --hoh-pine:         #1F4E46;   /* secondary — stability, shelter */
+  --hoh-pine-d:       #123029;
+  --hoh-pine-l:       #2E6B61;
+
+  --hoh-marigold:     #E8A24B;   /* accent — lamplight, optimism */
+  --hoh-cream:        #F6EFE3;   /* page background */
+  --hoh-paper:        #FBF7EE;   /* card background */
+  --hoh-ink:          #1A1613;   /* text */
+  --hoh-ink-2:        #4A423B;   /* secondary text */
+  --hoh-ink-3:        #7A6F64;   /* tertiary text */
+  --hoh-line:         #E4DBC8;   /* hairlines */
+  --hoh-stone:        #D9CFBB;   /* muted surface */
+
+  /* Semantic */
+  --bg:           var(--hoh-cream);
+  --bg-elev:      var(--hoh-paper);
+  --bg-invert:    var(--hoh-pine-d);
+  --fg:           var(--hoh-ink);
+  --fg-2:         var(--hoh-ink-2);
+  --fg-3:         var(--hoh-ink-3);
+  --fg-invert:    var(--hoh-paper);
+  --accent:       var(--hoh-terracotta);
+  --accent-ink:   #FFFFFF;
+  --line:         var(--hoh-line);
+
+  /* ---------- Type ---------- */
+  --font-display: 'Fraunces', 'Source Serif Pro', Georgia, serif;
+  --font-body:    'Figtree', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-eyebrow: 0.78rem;
+  --fs-body:    1.0625rem;
+  --fs-lead:    1.25rem;
+  --fs-h4:      1.375rem;
+  --fs-h3:      1.75rem;
+  --fs-h2:      clamp(1.9rem, 2.4vw + 1rem, 2.75rem);
+  --fs-h1:      clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --fs-display: clamp(3rem, 6vw + 1rem, 6.5rem);
+
+  /* ---------- Spacing ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* ---------- Radii ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+  /* Signature "doorway" radius — top corners rounded, bottom square */
+  --r-door: 200px 200px 0 0;
+
+  /* ---------- Shadows (warm, low-contrast) ---------- */
+  --sh-1: 0 1px 2px rgba(26,22,19,0.05), 0 1px 1px rgba(26,22,19,0.04);
+  --sh-2: 0 6px 16px rgba(26,22,19,0.08), 0 2px 4px rgba(26,22,19,0.05);
+  --sh-3: 0 18px 40px rgba(26,22,19,0.12), 0 4px 10px rgba(26,22,19,0.06);
+  --sh-inset: inset 0 0 0 1px var(--hoh-line);
+}
+
+/* ---------- Element defaults ---------- */
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--fg);
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: var(--fs-h1); font-variation-settings: "opsz" 144; }
+h2 { font-size: var(--fs-h2); font-variation-settings: "opsz" 96; }
+h3 { font-size: var(--fs-h3); font-variation-settings: "opsz" 36; font-weight: 600; }
+h4 { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -0.01em; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+p.lead { font-size: var(--fs-lead); color: var(--fg-2); line-height: 1.5; }
+
+a { color: var(--hoh-pine); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--accent); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary   { background: var(--hoh-terracotta); color: #fff; }
+.btn-primary:hover   { background: var(--hoh-terracotta-d); color: #fff; }
+.btn-secondary { background: var(--hoh-pine); color: var(--hoh-paper); }
+.btn-secondary:hover { background: var(--hoh-pine-d); color: var(--hoh-paper); }
+.btn-ghost     { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn-ghost:hover { background: var(--fg); color: var(--bg); }
+.btn-quiet     { background: transparent; color: var(--fg); }
+.btn-quiet:hover { background: rgba(26,22,19,0.06); }
+.btn-lg { padding: 18px 32px; font-size: 1.0625rem; }
+.btn-sm { padding: 10px 16px; font-size: 0.9375rem; }
+
+/* ---------- Chips / Tags ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--hoh-paper);
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
+  box-shadow: var(--sh-1);
+}
+
+/* ---------- Utility ---------- */
+.container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.container-wide { width: min(1360px, 100% - 48px); margin-inline: auto; }
+.stack > * + * { margin-top: var(--sp-4); }
+.hr { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+/* signature doorway shape */
+.doorway {
+  border-radius: var(--r-door);
+  overflow: hidden;
+}
